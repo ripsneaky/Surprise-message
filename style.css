@@ -1,0 +1,165 @@
+body {
+  margin: 0;
+  font-family: 'Arial Black', Arial, sans-serif;
+  background: #ffd6e8; /* pastel pink */
+  overflow: hidden;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Birthday popup in center */
+.birthday-popup {
+  position: fixed;  /* fixed to screen center */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.2);
+  padding: 30px 60px;
+  border-radius: 20px;
+  font-size: 2.5rem;
+  color: #ff1493;
+  text-shadow: 2px 2px 10px #fff;
+  z-index: 200;
+  opacity: 0;
+  animation: popupAnimation 5s forwards;
+  pointer-events: none; /* doesn't block clicks */
+}
+
+/* Pop-up animation */
+@keyframes popupAnimation {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+}
+
+/* Fireworks canvas */
+#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* fix click blocking */
+  z-index: 199;
+}
+
+/* Clickable box with high z-index */
+.click-box {
+  padding: 20px 40px;
+  background: #fff;
+  color: #ff1493;
+  border-radius: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 300; /* make sure it's above all background layers */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+.click-box:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Surprise message */
+.surprise-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.surprise-message {
+  max-width: 900px;
+  min-height: 500px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 50px;
+  border-radius: 25px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff1493; /* darker pink for better contrast */
+  text-align: left;
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 1s ease;
+  position: relative;
+  letter-spacing: 0.5px; /* space between letters */
+  line-height: 1.8; /* space between lines */
+}
+
+/* Typing effect adjustment */
+#message-text span {
+  display: inline-block;
+  opacity: 0;
+  margin-right: 0.2px; /* small spacing to prevent sticking */
+}
+
+.surprise-message.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Floating images scattered outside the box (confetti effect) */
+.float-image {
+  position: absolute; /* positioned freely on the screen */
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  opacity: 0;
+  animation: floatMove 8s ease-in-out infinite alternate;
+  pointer-events: none; /* to ensure the images don’t block clicks */
+}
+
+#img1 { top: 50px; left: 30px; transform: rotate(-20deg); }
+#img2 { top: 200px; right: 80px; transform: rotate(15deg); }
+#img3 { bottom: 50px; left: 250px; transform: rotate(-10deg); }
+
+/* Floating animation for images */
+@keyframes floatMove {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(20px,-20px) rotate(20deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+/* Floating hearts & flowers */
+.hearts-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* fix click blocking */
+  z-index: 50;
+}
+
+.heart, .flower {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.8;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Typing effect */
+@keyframes fadeIn { to { opacity: 1; } }
